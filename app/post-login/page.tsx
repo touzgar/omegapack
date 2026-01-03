@@ -1,0 +1,17 @@
+import { getServerSession } from 'next-auth';
+import { redirect } from 'next/navigation';
+import { authOptions } from '@/lib/auth';
+
+export default async function PostLoginPage() {
+  const session = await getServerSession(authOptions);
+  const role = (session?.user as { role?: string })?.role as 'ADMIN' | 'USER' | undefined;
+  if (!session?.user) {
+    redirect('/login');
+  }
+  if (role === 'ADMIN') {
+    redirect('/admin');
+  }
+  redirect('/');
+}
+
+
